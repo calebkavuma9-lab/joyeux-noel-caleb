@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Noël — Caleb Kavuma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #071912;
+      --bg-green: #0f3324;
+      --card-bg: rgba(9, 28, 20, 0.92);
+      --gold: #e6b84c;
+      --gold-bright: #ffd978;
+      --red: #d63636;
+      --text: #f7f4ea;
+      --muted: #c8d6ce;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #174934 0%, var(--bg-green) 45%, var(--bg-dark) 100%);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 40px;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Guirlande */
+    .lights {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px 16px;
+    }
+    .bulb {
+      width: 11px;
+      height: 15px;
+      border-radius: 50%;
+      animation: blink 1.4s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+    .bulb:nth-child(4n+2) { background: #ffd978; box-shadow: 0 0 10px #ffd978; animation-delay: .3s; }
+    .bulb:nth-child(4n+3) { background: #38d996; box-shadow: 0 0 10px #38d996; animation-delay: .6s; }
+    .bulb:nth-child(4n)   { background: #5aa9ff; box-shadow: 0 0 10px #5aa9ff; animation-delay: .9s; }
+
+    @keyframes blink {
+      from { opacity: .45; transform: scale(.92); }
+      to   { opacity: 1; transform: scale(1.12); }
+    }
+
+    .screen { display: none; animation: fadeIn .35s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Écran 1 : Splash */
+    .splash {
+      min-height: 78dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      gap: 14px;
+    }
+    .hero-gift {
+      font-size: 92px;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+      animation: floatGift 2.4s ease-in-out infinite;
+    }
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .cursive {
+      font-family: "Great Vibes", cursive;
+      color: var(--gold-bright);
+      font-size: clamp(44px, 12vw, 60px);
+      line-height: 1.05;
+      text-shadow: 0 4px 18px rgba(230, 184, 76, .35);
+    }
+
+    .tap-hint {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    /* Barre musique */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .music-btn {
+      background: rgba(0,0,0,.45);
+      border: 1px solid rgba(230,184,76,.45);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Carte de vœux */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(230,184,76,.65);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+    }
+    .subtitle { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+    .message {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .signature {
+      font-family: "Great Vibes", cursive;
+      font-size: 34px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .tagline { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e0483e, #b81d1d);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(214,54,54,.35);
+    }
+    .btn-gold {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffd978, #d49b27);
+      color: #191204;
+    }
+
+    /* Écran 3 : Cadeaux */
+    .gifts-header { text-align: center; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      background: rgba(230,184,76,.16);
+      border: 1px solid rgba(230,184,76,.45);
+      color: var(--gold-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tries-pill {
+      margin-top: 10px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gift-box {
+      background: rgba(11, 31, 22, .85);
+      border: 1.5px solid rgba(230,184,76,.35);
+      border-radius: 18px;
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform .18s ease, opacity .25s ease;
+    }
+    .gift-box:hover:not(.opened) { transform: translateY(-3px); }
+    .gift-box.opened { opacity: .55; cursor: default; }
+
+    .box-visual {
+      width: 78px;
+      height: 68px;
+      border-radius: 12px;
+      position: relative;
+      background: var(--box-color, #d63636);
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,.22);
+    }
+    .box-visual::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 16px;
+      height: 100%;
+      transform: translateX(-50%);
+      background: var(--gold-bright);
+    }
+    .box-visual::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: -4px;
+      right: -4px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--box-color, #d63636);
+      border-bottom: 4px solid var(--gold-bright);
+    }
+
+    .gift-label { font-weight: 700; font-size: 14px; }
+
+    .actions-row {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid rgba(230,184,76,.5);
+      background: rgba(0,0,0,.35);
+      color: var(--gold-bright);
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modale */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #0d261b;
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .fake-stamp {
+      display: inline-block;
+      border: 4px solid #ff3b3b;
+      color: #ff3b3b;
+      font-weight: 900;
+      font-size: 28px;
+      padding: 6px 16px;
+      border-radius: 10px;
+      transform: rotate(-7deg);
+      margin-bottom: 14px;
+    }
+    .modal h3 { font-size: 22px; color: var(--gold-bright); margin-bottom: 10px; }
+    .modal p { font-size: 14px; line-height: 1.55; color: var(--text); margin-bottom: 16px; }
+    .phone-mock {
+      width: 96px;
+      height: 165px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      border: 3px solid #d7dce2;
+      background: linear-gradient(160deg, #27323f, #0d1218);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="app">
+    <div class="lights" id="lights"></div>
+
+    <!-- ÉCRAN 1 -->
+    <section class="screen active splash" id="screenSplash">
+      <div class="hero-gift">🎁</div>
+      <div class="cursive">Joyeux Noël</div>
+      <p class="tap-hint">Touche l'écran pour ouvrir ta surprise 🎶</p>
+    </section>
+
+    <!-- ÉCRAN 2 -->
+    <section class="screen" id="screenCard">
+      <div class="topbar">
+        <button class="music-btn" id="musicBtn1">🔊 Couper la musique</button>
+      </div>
+      <div class="card">
+        <div class="cursive">Joyeux Noël</div>
+        <p class="subtitle">Pour toi, Caleb Kavuma ✨</p>
+        <p class="message">
+          Joyeux Noël Caleb ! En cette belle fête, je te souhaite la paix, la santé,
+          de grands fous rires et de belles réussites pour la suite. Que cette fin
+          d'année t'apporte du repos et de l'énergie pour tes projets.
+        </p>
+        <div class="signature">— Kavuma</div>
+        <p class="tagline">Que la magie de Noël t'accompagne ✨</p>
+        <button class="btn-primary" id="openGiftsBtn">🎁 Voir mes cadeaux</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 -->
+    <section class="screen" id="screenGifts">
+      <div class="topbar">
+        <button class="music-btn" id="musicBtn2">🔊 Couper la musique</button>
+      </div>
+      <div class="gifts-header">
+        <div class="badge">Surprise Interactive</div>
+        <h2 class="cursive" style="font-size:44px;">Choisis tes cadeaux</h2>
+        <p style="font-size:13px;color:var(--muted);">Touche une boîte pour découvrir ce qui se cache à l'intérieur...</p>
+        <div class="tries-pill" id="triesText">Il te reste 3 essais sur 3</div>
+      </div>
+
+      <div class="grid" id="giftsGrid"></div>
+
+      <div class="actions-row">
+        <button class="btn-gold" id="replayBtn" style="display:none;">🔄 Rejouer</button>
+        <button class="btn-secondary" id="backCardBtn">✉️ Relire la carte</button>
+      </div>
+    </section>
+
+    <div class="footer-note">🎄 Joyeux Noël et meilleurs vœux ! — Pour Caleb Kavuma</div>
+  </div>
+
+  <!-- MODALE -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script>
+    // Guirlande
+    const lightsEl = document.getElementById("lights");
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement("span");
+      b.className = "bulb";
+      lightsEl.appendChild(b);
+    }
+
+    // Navigation
+    const screens = {
+      splash: document.getElementById("screenSplash"),
+      card: document.getElementById("screenCard"),
+      gifts: document.getElementById("screenGifts"),
+    };
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+    }
+
+    // Audio simple (Jingle Bells court en boucle)
+    let audioCtx = null, musicOn = true, loopTimer = null;
+    const notes = [
+      [659, .22], [659, .22], [659, .44],
+      [659, .22], [659, .22], [659, .44],
+      [659, .22], [784, .22], [523, .28], [587, .22], [659, .55],
+    ];
+    function playMelody() {
+      if (!musicOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let t = audioCtx.currentTime + 0.05;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.05, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur + 0.04;
+      });
+      clearTimeout(loopTimer);
+      loopTimer = setTimeout(playMelody, 3400);
+    }
+    function toggleMusic() {
+      musicOn = !musicOn;
+      const label = musicOn ? "🔊 Couper la musique" : "🔇 Activer la musique";
+      document.getElementById("musicBtn1").textContent = label;
+      document.getElementById("musicBtn2").textContent = label;
+      if (musicOn) playMelody();
+      else clearTimeout(loopTimer);
+    }
+    document.getElementById("musicBtn1").onclick = toggleMusic;
+    document.getElementById("musicBtn2").onclick = toggleMusic;
+
+    document.getElementById("screenSplash").onclick = () => {
+      showScreen("card");
+      playMelody();
+      burstConfetti(70);
+    };
+    document.getElementById("openGiftsBtn").onclick = () => showScreen("gifts");
+    document.getElementById("backCardBtn").onclick = () => showScreen("card");
+
+    // Cadeaux
+    const giftsData = [
+      { id: 1, name: "Cadeau #1", color: "#d63636", type: "choco" },
+      { id: 2, name: "Cadeau #2", color: "#279b5a", type: "star" },
+      { id: 3, name: "Cadeau #3", color: "#2d6cdf", type: "iphone" },
+      { id: 4, name: "Cadeau #4", color: "#8f2424", type: "choco" },
+      { id: 5, name: "Cadeau #5", color: "#7638c9", type: "iphone" },
+      { id: 6, name: "Cadeau #6", color: "#1c8c7c", type: "star" },
+    ];
+
+    let triesLeft = 3;
+    const openedSet = new Set();
+    const grid = document.getElementById("giftsGrid");
+    const triesText = document.getElementById("triesText");
+    const replayBtn = document.getElementById("replayBtn");
+
+    function renderGrid() {
+      grid.innerHTML = "";
+      giftsData.forEach(g => {
+        const isOpen = openedSet.has(g.id);
+        const btn = document.createElement("button");
+        btn.className = "gift-box" + (isOpen ? " opened" : "");
+        btn.innerHTML = `
+          <div class="box-visual" style="--box-color:${g.color};"></div>
+          <div class="gift-label">${isOpen ? "Ouvert ✓" : g.name}</div>
+        `;
+        btn.onclick = () => openGift(g);
+        grid.appendChild(btn);
+      });
+
+      if (triesLeft > 0) {
+        triesText.textContent = `Il te reste ${triesLeft} essai${triesLeft > 1 ? "s" : ""} sur 3`;
+        replayBtn.style.display = "none";
+      } else {
+        triesText.textContent = "Plus d'essais — Joyeux Noël ! 🎄";
+        replayBtn.style.display = "block";
+      }
+    }
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalBox = document.getElementById("modalBox");
+
+    function openGift(g) {
+      if (openedSet.has(g.id) || triesLeft <= 0) return;
+      openedSet.add(g.id);
+      triesLeft--;
+      renderGrid();
+      burstConfetti(90);
+
+      if (g.type === "choco") {
+        modalBox.innerHTML = `
+          <div style="font-size:52px;margin-bottom:8px;">🍫</div>
+          <h3>Boîte de Chocolats de Noël</h3>
+          <p>De délicieux chocolats virtuels pour adoucir ta soirée Caleb !</p>
+          <button class="btn-gold" onclick="closeModal()">Continuer 🎁</button>
+        `;
+        modalBackdrop.classList.add("open");
+      } else if (g.type === "star") {
+        modalBox.innerHTML = `
+          <div style="font-size:52px;margin-bottom:8px;">⭐</div>
+          <h3>Étoile Porte-Bonheur</h3>
+          <p>Une étoile brillante pour t'apporter paix, chance et réussite toute l'année.</p>
+          <button class="btn-gold" onclick="closeModal()">Fermer</button>
+        `;
+        modalBackdrop.classList.add("open");
+      } else {
+        modalBox.innerHTML = `
+          <div class="phone-mock">📱</div>
+          <h3>iPhone 17 Pro Max !</h3>
+          <p>Chargement de ta récompense...</p>
+        `;
+        modalBackdrop.classList.add("open");
+        setTimeout(() => {
+          modalBox.innerHTML = `
+            <div class="fake-stamp">FAUX !</div>
+            <h3>Tu pensais vraiment ça ?? 😂🤣</h3>
+            <p>Allez avoue, t'as cru pendant 3 secondes hein Caleb ! Joyeux Noël 🎄</p>
+            <button class="btn-primary" onclick="closeModal()">Mdr j'avoue, continuer 😂</button>
+          `;
+        }, 1500);
+      }
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    replayBtn.onclick = () => {
+      triesLeft = 3;
+      openedSet.clear();
+      renderGrid();
+    };
+
+    renderGrid();
+
+    // Confettis
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener("resize", resize); resize();
+
+    function burstConfetti(count) {
+      const colors = ["#ffd978", "#ff4d4d", "#38d996", "#5aa9ff", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 80,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vy: 2 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 2.5,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.2,
+          color: colors[i % colors.length],
+        });
+      }
+    }
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.y < canvas.height + 20);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+  </script>
+</body>
+</html>
